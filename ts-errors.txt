@@ -1,0 +1,67 @@
+src/app/page.tsx(187,152): error TS2322: Type '{ type: string; damping: number; stiffness: number; mass: number; }' is not assignable to type 'Transition<any> | undefined'.
+  Type '{ type: string; damping: number; stiffness: number; mass: number; }' is not assignable to type 'TransitionWithValueOverrides<any>'.
+    Type '{ type: string; damping: number; stiffness: number; mass: number; }' is not assignable to type 'ValueAnimationTransition<any>'.
+      Types of property 'type' are incompatible.
+        Type 'string' is not assignable to type 'AnimationGeneratorType | undefined'.
+src/app/page.tsx(208,152): error TS2322: Type '{ type: string; damping: number; stiffness: number; mass: number; }' is not assignable to type 'Transition<any> | undefined'.
+  Type '{ type: string; damping: number; stiffness: number; mass: number; }' is not assignable to type 'TransitionWithValueOverrides<any>'.
+    Type '{ type: string; damping: number; stiffness: number; mass: number; }' is not assignable to type 'ValueAnimationTransition<any>'.
+      Types of property 'type' are incompatible.
+        Type 'string' is not assignable to type 'AnimationGeneratorType | undefined'.
+src/app/page.tsx(229,152): error TS2322: Type '{ type: string; damping: number; stiffness: number; mass: number; }' is not assignable to type 'Transition<any> | undefined'.
+  Type '{ type: string; damping: number; stiffness: number; mass: number; }' is not assignable to type 'TransitionWithValueOverrides<any>'.
+    Type '{ type: string; damping: number; stiffness: number; mass: number; }' is not assignable to type 'ValueAnimationTransition<any>'.
+      Types of property 'type' are incompatible.
+        Type 'string' is not assignable to type 'AnimationGeneratorType | undefined'.
+src/app/page.tsx(243,152): error TS2322: Type '{ type: string; damping: number; stiffness: number; mass: number; }' is not assignable to type 'Transition<any> | undefined'.
+  Type '{ type: string; damping: number; stiffness: number; mass: number; }' is not assignable to type 'TransitionWithValueOverrides<any>'.
+    Type '{ type: string; damping: number; stiffness: number; mass: number; }' is not assignable to type 'ValueAnimationTransition<any>'.
+      Types of property 'type' are incompatible.
+        Type 'string' is not assignable to type 'AnimationGeneratorType | undefined'.
+src/app/page.tsx(247,38): error TS2322: Type '{ type: string; damping: number; stiffness: number; mass: number; }' is not assignable to type 'Transition<any> | undefined'.
+  Type '{ type: string; damping: number; stiffness: number; mass: number; }' is not assignable to type 'TransitionWithValueOverrides<any>'.
+    Type '{ type: string; damping: number; stiffness: number; mass: number; }' is not assignable to type 'ValueAnimationTransition<any>'.
+      Types of property 'type' are incompatible.
+        Type 'string' is not assignable to type 'AnimationGeneratorType | undefined'.
+src/components/KanbanColumn.tsx(4,40): error TS7031: Binding element 'title' implicitly has an 'any' type.
+src/components/KanbanColumn.tsx(4,47): error TS7031: Binding element 'opportunities' implicitly has an 'any' type.
+src/components/KanbanColumn.tsx(28,29): error TS7006: Parameter 'opp' implicitly has an 'any' type.
+src/components/LiquidGlassButton.tsx(16,32): error TS2322: Type '{ animate: (i: number) => { x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }; }' is not assignable to type 'Variants'.
+  Property 'animate' is incompatible with index signature.
+    Type '(i: number) => { x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }' is not assignable to type 'Variant'.
+      Type '(i: number) => { x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }' is not assignable to type 'TargetResolver'.
+        Type '{ x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }' is not assignable to type 'string | TargetAndTransition'.
+          Type '{ x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }' is not assignable to type 'TargetAndTransition'.
+            Type '{ x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }' is not assignable to type '{ transition?: Transition<any> | undefined; transitionEnd?: ResolvedValues$1 | undefined; }'.
+              Types of property 'transition' are incompatible.
+                Type '{ duration: number; repeat: number; ease: string; }' is not assignable to type 'Transition<any> | undefined'.
+                  Type '{ duration: number; repeat: number; ease: string; }' is not assignable to type 'TransitionWithValueOverrides<any>'.
+                    Type '{ duration: number; repeat: number; ease: string; }' is not assignable to type 'ValueAnimationTransition<any>'.
+                      Types of property 'ease' are incompatible.
+                        Type 'string' is not assignable to type 'Easing | Easing[] | undefined'.
+src/components/LiquidGlassButton.tsx(17,32): error TS2322: Type '{ animate: (i: number) => { x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }; }' is not assignable to type 'Variants'.
+  Property 'animate' is incompatible with index signature.
+    Type '(i: number) => { x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }' is not assignable to type 'Variant'.
+      Type '(i: number) => { x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }' is not assignable to type 'TargetResolver'.
+        Type '{ x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }' is not assignable to type 'string | TargetAndTransition'.
+          Type '{ x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }' is not assignable to type 'TargetAndTransition'.
+            Type '{ x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }' is not assignable to type '{ transition?: Transition<any> | undefined; transitionEnd?: ResolvedValues$1 | undefined; }'.
+              Types of property 'transition' are incompatible.
+                Type '{ duration: number; repeat: number; ease: string; }' is not assignable to type 'Transition<any> | undefined'.
+                  Type '{ duration: number; repeat: number; ease: string; }' is not assignable to type 'TransitionWithValueOverrides<any>'.
+                    Type '{ duration: number; repeat: number; ease: string; }' is not assignable to type 'ValueAnimationTransition<any>'.
+                      Types of property 'ease' are incompatible.
+                        Type 'string' is not assignable to type 'Easing | Easing[] | undefined'.
+src/components/LiquidGlassButton.tsx(18,32): error TS2322: Type '{ animate: (i: number) => { x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }; }' is not assignable to type 'Variants'.
+  Property 'animate' is incompatible with index signature.
+    Type '(i: number) => { x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }' is not assignable to type 'Variant'.
+      Type '(i: number) => { x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }' is not assignable to type 'TargetResolver'.
+        Type '{ x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }' is not assignable to type 'string | TargetAndTransition'.
+          Type '{ x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }' is not assignable to type 'TargetAndTransition'.
+            Type '{ x: number[]; y: number[]; scale: number[]; rotate: number[]; transition: { duration: number; repeat: number; ease: string; }; }' is not assignable to type '{ transition?: Transition<any> | undefined; transitionEnd?: ResolvedValues$1 | undefined; }'.
+              Types of property 'transition' are incompatible.
+                Type '{ duration: number; repeat: number; ease: string; }' is not assignable to type 'Transition<any> | undefined'.
+                  Type '{ duration: number; repeat: number; ease: string; }' is not assignable to type 'TransitionWithValueOverrides<any>'.
+                    Type '{ duration: number; repeat: number; ease: string; }' is not assignable to type 'ValueAnimationTransition<any>'.
+                      Types of property 'ease' are incompatible.
+                        Type 'string' is not assignable to type 'Easing | Easing[] | undefined'.
