@@ -45,14 +45,25 @@ export default async function QuotePage(props: { params: Promise<{ id: string }>
                     </svg>
                     Volver al CRM
                 </Link>
-                <button
-                    className="bg-[#007AFF] text-white px-5 py-2 rounded-full text-sm font-medium shadow-sm hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                    </svg>
-                    Guardar PDF
-                </button>
+                <div className="flex gap-3 print:hidden">
+                    <Link
+                        href="/calculator"
+                        className="bg-[#F5F5F7] text-[#1D1D1F] px-5 py-2 rounded-full text-sm font-medium hover:bg-gray-200 transition-colors flex items-center gap-2 border border-gray-200 shadow-sm"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 15.75V18m-7.5-6.75h.008v.008H8.25v-.008zm0 2.25h.008v.008H8.25v-.008zm0 2.25h.008v.008H8.25v-.008zm0 2.25h.008v.008H8.25v-.008zm2.25-6.75h.008v.008H10.5v-.008zm0 2.25h.008v.008H10.5v-.008zm0 2.25h.008v.008H10.5v-.008zm0 2.25h.008v.008H10.5v-.008zm2.25-6.75h.008v.008H12.75v-.008zm0 2.25h.008v.008H12.75v-.008zm0 2.25h.008v.008H12.75v-.008zm0 2.25h.008v.008H12.75v-.008zm2.25-6.75h.008v.008H15v-.008zm0 2.25h.008v.008H15v-.008zm0 2.25h.008v.008H15v-.008zm0 2.25h.008v.008H15v-.008z" />
+                        </svg>
+                        Calculadora
+                    </Link>
+                    <button
+                        className="bg-[#007AFF] text-white px-5 py-2 rounded-full text-sm font-medium shadow-sm hover:scale-105 active:scale-95 transition-all flex items-center gap-2"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                        </svg>
+                        Guardar PDF
+                    </button>
+                </div>
             </div>
 
             {/* Invoice Document */}

@@ -359,10 +359,11 @@ export default function Home() {
                     <h1 className="text-[40px] font-bold text-[#1D1D1F] tracking-tight leading-none">Resumen</h1>
                     <p className="text-[#86868B] mt-3 text-[17px]">Control de métricas y oportunidades activas.</p>
                   </div>
-                  <div className="flex gap-4">
-                    <LiquidGlassButton onClick={handleSignOut} className="!from-red-500/10 !to-red-500/5 !text-white ![text-shadow:_0_0_2px_rgba(239,68,68,1),_0_0_4px_rgba(239,68,68,0.8)] hover:!from-red-500/20 !shadow-[inset_0_2px_3px_rgba(255,255,255,0.3),_inset_0_-3px_5px_rgba(0,0,0,0.1),_0_10px_25px_rgba(239,68,68,0.3)] hover:!shadow-[inset_0_2px_4px_rgba(255,255,255,0.6),_inset_0_-3px_5px_rgba(0,0,0,0.1),_0_20px_40px_rgba(239,68,68,0.4)] border border-red-100/50">Cerrar Sesión</LiquidGlassButton>
-                    <LiquidGlassButton onClick={() => setShowServicesModal(true)} className="!from-gray-500/50 !to-gray-500/30">Cargar servicios</LiquidGlassButton>
-                    <LiquidGlassButton onClick={() => setIsModalOpen(true)}>+ Nueva Oportunidad</LiquidGlassButton>
+                  <div className="flex flex-wrap xl:flex-nowrap gap-3 md:gap-4">
+                    <LiquidGlassButton onClick={handleSignOut} className="!px-4 md:!px-6 !from-red-500/10 !to-red-500/5 !text-white ![text-shadow:_0_0_2px_rgba(239,68,68,1),_0_0_4px_rgba(239,68,68,0.8)] hover:!from-red-500/20 !shadow-[inset_0_2px_3px_rgba(255,255,255,0.3),_inset_0_-3px_5px_rgba(0,0,0,0.1),_0_10px_25px_rgba(239,68,68,0.3)] hover:!shadow-[inset_0_2px_4px_rgba(255,255,255,0.6),_inset_0_-3px_5px_rgba(0,0,0,0.1),_0_20px_40px_rgba(239,68,68,0.4)] border border-red-100/50 whitespace-nowrap">Cerrar Sesión</LiquidGlassButton>
+                    <LiquidGlassButton onClick={() => router.push('/calculator')} className="!px-4 md:!px-6 !from-blue-500/10 !to-blue-500/5 !text-[#007AFF] border border-blue-100/50 whitespace-nowrap">Calculadora</LiquidGlassButton>
+                    <LiquidGlassButton onClick={() => setShowServicesModal(true)} className="!px-4 md:!px-6 !from-gray-500/50 !to-gray-500/30 whitespace-nowrap">Cargar servicios</LiquidGlassButton>
+                    <LiquidGlassButton onClick={() => setIsModalOpen(true)} className="!px-4 md:!px-6 whitespace-nowrap">+ Nueva Oportunidad</LiquidGlassButton>
                   </div>
                 </header>
                 <DashboardStats boardData={boardData} />
