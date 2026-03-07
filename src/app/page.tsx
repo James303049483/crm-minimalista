@@ -4,24 +4,27 @@ import { motion, AnimatePresence } from 'framer-motion';
 import KanbanBoard from '@/components/KanbanBoard';
 import DashboardStats from '@/components/DashboardStats';
 import LiquidGlassButton from '@/components/LiquidGlassButton';
+import OnboardingModal from '@/components/OnboardingModal';
 import { createClient } from '@/utils/supabase/client';
 import { useRouter } from 'next/navigation';
 
 const modalSpring = { type: "spring" as const, damping: 30, stiffness: 200, mass: 0.5 };
 
+const INITIAL_BOARD_DATA = {
+  columns: {
+    NUEVA: { id: 'NUEVA', title: 'Nueva', color: 'bg-blue-50/50', dot: 'bg-blue-500' },
+    SEGUIMIENTO: { id: 'SEGUIMIENTO', title: 'Seguimiento', color: 'bg-orange-50/50', dot: 'bg-orange-400' },
+    CERRADA: { id: 'CERRADA', title: 'Cerrada', color: 'bg-green-50/50', dot: 'bg-[#34C759]' },
+    PERDIDA: { id: 'PERDIDA', title: 'Perdida', color: 'bg-red-50/50', dot: 'bg-[#FF3B30]' },
+  },
+  cards: {} as Record<string, any>,
+  columnOrder: ['NUEVA', 'SEGUIMIENTO', 'CERRADA', 'PERDIDA'],
+  cardState: { NUEVA: [], SEGUIMIENTO: [], CERRADA: [], PERDIDA: [] } as Record<string, string[]>
+};
+
 export default function Home() {
   const [hasEntered, setHasEntered] = useState(false);
-  const [boardData, setBoardData] = useState({
-    columns: {
-      NUEVA: { id: 'NUEVA', title: 'Nueva', color: 'bg-blue-50/50', dot: 'bg-blue-500' },
-      SEGUIMIENTO: { id: 'SEGUIMIENTO', title: 'Seguimiento', color: 'bg-orange-50/50', dot: 'bg-orange-400' },
-      CERRADA: { id: 'CERRADA', title: 'Cerrada', color: 'bg-green-50/50', dot: 'bg-[#34C759]' },
-      PERDIDA: { id: 'PERDIDA', title: 'Perdida', color: 'bg-red-50/50', dot: 'bg-[#FF3B30]' },
-    },
-    cards: {} as Record<string, any>,
-    columnOrder: ['NUEVA', 'SEGUIMIENTO', 'CERRADA', 'PERDIDA'],
-    cardState: { NUEVA: [], SEGUIMIENTO: [], CERRADA: [], PERDIDA: [] } as Record<string, string[]>
-  });
+  const [boardData, setBoardData] = useState(INITIAL_BOARD_DATA);
 
   const [servicesList, setServicesList] = useState<any[]>([]);
 
@@ -35,56 +38,80 @@ export default function Home() {
   const [userId, setUserId] = useState<string | null>(null);
   const [isPaywallVisible, setIsPaywallVisible] = useState(false);
   const [isCheckoutLoading, setIsCheckoutLoading] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(false);
+  const [userEmailForOnboarding, setUserEmailForOnboarding] = useState('');
   const supabase = createClient();
   const router = useRouter();
+
+  // Handle direct entry from Quote page
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.search.includes('entered=true')) {
+      setHasEntered(true);
+      // Optional: Clean up the URL cosmetically
+      window.history.replaceState({}, '', '/');
+    }
+  }, []);
 
   // Load Data
   useEffect(() => {
     async function loadData() {
+      // Force empty state on every load so ghosts of previous users don't persist in Next.js Client Cache
+      setBoardData(INITIAL_BOARD_DATA);
+      setServicesList([]);
+
       // Get current user first
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
         setUserId(user.id);
-        const { data: profile } = await supabase.from('profiles').select('subscription_status').eq('id', user.id).single();
+        const { data: profile } = await supabase.from('profiles').select('subscription_status, company_name, email').eq('id', user.id).single();
         if (profile) {
+          // Si no tiene nombre de empresa, mostramos el modal Onboarding
+          if (!profile.company_name) {
+            setUserEmailForOnboarding(profile.email || user.email || '');
+            setShowOnboarding(true);
+          }
+
           // Hard paywall: No active subscription means no access. No trials.
           if (profile.subscription_status !== 'active') {
-            setIsPaywallVisible(true);
+            // setIsPaywallVisible(true); // Temporarily commented out for testing
           }
         } else {
+          // Si no hay perfil en la base de datos (usuario viejo), debemos obligar el Modal
+          setUserEmailForOnboarding(user.email || '');
+          setShowOnboarding(true);
           // If profile table hasn't populated yet for this user, block by default
-          setIsPaywallVisible(true);
+          // setIsPaywallVisible(true); // Temporarily commented out for testing
+        }
+
+        const { data: services } = await supabase.from('services').select('*').eq('user_id', user.id).order('created_at', { ascending: true });
+        if (services) setServicesList(services);
+
+        const { data: opps } = await supabase.from('opportunities').select('*, opportunity_services(service_id)').eq('user_id', user.id).order('created_at', { ascending: true });
+
+        if (opps && services) {
+          const newCards: Record<string, any> = {};
+          const newCardState = { NUEVA: [], SEGUIMIENTO: [], CERRADA: [], PERDIDA: [] } as Record<string, string[]>;
+
+          opps.forEach(opp => {
+            const sIds = opp.opportunity_services.map((os: any) => os.service_id);
+            newCards[opp.id] = {
+              id: opp.id,
+              client: opp.client,
+              amount: Number(opp.amount) || 0,
+              status: opp.status,
+              serviceIds: sIds,
+              services: services.filter(s => sIds.includes(s.id)).map(s => s.name).join(', ')
+            };
+            // Group by status
+            if (newCardState[opp.status]) {
+              newCardState[opp.status].push(opp.id);
+            }
+          });
+
+          setBoardData(prev => ({ ...prev, cards: newCards, cardState: newCardState }));
         }
       } else {
         setUserId(null);
-      }
-
-      const { data: services } = await supabase.from('services').select('*').order('created_at', { ascending: true });
-      if (services) setServicesList(services);
-
-      const { data: opps } = await supabase.from('opportunities').select('*, opportunity_services(service_id)').order('created_at', { ascending: true });
-
-      if (opps && services) {
-        const newCards: Record<string, any> = {};
-        const newCardState = { NUEVA: [], SEGUIMIENTO: [], CERRADA: [], PERDIDA: [] } as Record<string, string[]>;
-
-        opps.forEach(opp => {
-          const sIds = opp.opportunity_services.map((os: any) => os.service_id);
-          newCards[opp.id] = {
-            id: opp.id,
-            client: opp.client,
-            amount: Number(opp.amount) || 0,
-            status: opp.status,
-            serviceIds: sIds,
-            services: services.filter(s => sIds.includes(s.id)).map(s => s.name).join(', ')
-          };
-          // Group by status
-          if (newCardState[opp.status]) {
-            newCardState[opp.status].push(opp.id);
-          }
-        });
-
-        setBoardData(prev => ({ ...prev, cards: newCards, cardState: newCardState }));
       }
     }
     loadData();
@@ -176,7 +203,7 @@ export default function Home() {
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
-    router.push('/login');
+    window.location.href = '/login'; // Hard refresh instead of router.push to destroy React State tree
   };
 
   const handleAdminLogin = async () => {
@@ -267,6 +294,16 @@ export default function Home() {
         ) : (
           <motion.main key="dashboard" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="min-h-screen bg-[#F5F5F7] p-6 md:p-8 pb-32 font-sans selection:bg-[#007AFF] selection:text-white relative flex flex-col">
             <button onClick={() => setHasEntered(false)} className="absolute top-6 left-8 text-[#86868B] hover:text-[#1D1D1F] transition-colors duration-500 text-[15px] font-medium flex items-center gap-1 z-50">← Volver al inicio</button>
+
+            <AnimatePresence>
+              {showOnboarding && (
+                <OnboardingModal
+                  userEmail={userEmailForOnboarding}
+                  onSuccess={() => setShowOnboarding(false)}
+                />
+              )}
+            </AnimatePresence>
+
             {isPaywallVisible ? (
               <div className="flex-1 flex flex-col items-center justify-center pt-10 pb-32 px-4 text-center">
                 <motion.div initial={{ scale: 0.9, y: 20, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="max-w-4xl w-full">

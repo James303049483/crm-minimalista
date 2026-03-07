@@ -2,10 +2,16 @@
 CREATE TABLE IF NOT EXISTS public.profiles (
     id UUID REFERENCES auth.users(id) ON DELETE CASCADE PRIMARY KEY,
     email TEXT,
+    company_name TEXT,
+    company_email TEXT,
     subscription_status TEXT DEFAULT 'trialing' CHECK (subscription_status IN ('active', 'inactive', 'past_due', 'trialing')),
     trial_ends_at TIMESTAMP WITH TIME ZONE DEFAULT (timezone('utc'::text, now()) + interval '7 days'),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
+
+-- Force add columns if table already existed before this update
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS company_name TEXT;
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS company_email TEXT;
 
 -- Note: Ensure `uuid-ossp` or `pgcrypto` is enabled if `gen_random_uuid()` gives issues, though modern Postgres has it natively.
 
@@ -41,30 +47,52 @@ ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Allow anon read/write an all services" ON public.services;
 DROP POLICY IF EXISTS "Allow anon read/write an all opportunities" ON public.opportunities;
 DROP POLICY IF EXISTS "Allow anon read/write an all opp_services" ON public.opportunity_services;
+DROP POLICY IF EXISTS "Allow anon read/write on all services" ON public.services;
+DROP POLICY IF EXISTS "Allow anon read/write on all opportunities" ON public.opportunities;
+DROP POLICY IF EXISTS "Allow anon read/write on all opp_services" ON public.opportunity_services;
 
 -- Profiles: User can only see and update their own profile
+DROP POLICY IF EXISTS "Users can view own profile" ON public.profiles;
 CREATE POLICY "Users can view own profile" 
-ON public.profiles FOR SELECT 
-USING ( auth.uid() = id );
-
+DROP POLICY IF EXISTS "Users can update own profile" ON public.profiles;
 CREATE POLICY "Users can update own profile" 
 ON public.profiles FOR UPDATE 
 USING ( auth.uid() = id );
 
+DROP POLICY IF EXISTS "Users can insert own profile" ON public.profiles;
+CREATE POLICY "Users can insert own profile" 
+ON public.profiles FOR INSERT 
+WITH CHECK ( auth.uid() = id );
+
 -- Services: User can only see, insert, update, delete their own services
+DROP POLICY IF EXISTS "Users can view own services" ON public.services;
 CREATE POLICY "Users can view own services" ON public.services FOR SELECT USING ( auth.uid() = user_id );
+
+DROP POLICY IF EXISTS "Users can create services" ON public.services;
 CREATE POLICY "Users can create services" ON public.services FOR INSERT WITH CHECK ( auth.uid() = user_id );
+
+DROP POLICY IF EXISTS "Users can update own services" ON public.services;
 CREATE POLICY "Users can update own services" ON public.services FOR UPDATE USING ( auth.uid() = user_id );
+
+DROP POLICY IF EXISTS "Users can delete own services" ON public.services;
 CREATE POLICY "Users can delete own services" ON public.services FOR DELETE USING ( auth.uid() = user_id );
 
 -- Opportunities: User can only see, insert, update, delete their own opportunities
+DROP POLICY IF EXISTS "Users can view own opps" ON public.opportunities;
 CREATE POLICY "Users can view own opps" ON public.opportunities FOR SELECT USING ( auth.uid() = user_id );
+
+DROP POLICY IF EXISTS "Users can create opps" ON public.opportunities;
 CREATE POLICY "Users can create opps" ON public.opportunities FOR INSERT WITH CHECK ( auth.uid() = user_id );
+
+DROP POLICY IF EXISTS "Users can update own opps" ON public.opportunities;
 CREATE POLICY "Users can update own opps" ON public.opportunities FOR UPDATE USING ( auth.uid() = user_id );
+
+DROP POLICY IF EXISTS "Users can delete own opps" ON public.opportunities;
 CREATE POLICY "Users can delete own opps" ON public.opportunities FOR DELETE USING ( auth.uid() = user_id );
 
 -- Opportunity Services (Junction Table): 
 -- We secure this by ensuring the user owns the `opportunity_id` related to this link.
+DROP POLICY IF EXISTS "Users can view own opp_services" ON public.opportunity_services;
 CREATE POLICY "Users can view own opp_services" 
 ON public.opportunity_services FOR SELECT 
 USING ( 
@@ -74,6 +102,7 @@ USING (
   )
 );
 
+DROP POLICY IF EXISTS "Users can insert opp_services" ON public.opportunity_services;
 CREATE POLICY "Users can insert opp_services" 
 ON public.opportunity_services FOR INSERT 
 WITH CHECK ( 
@@ -83,6 +112,7 @@ WITH CHECK (
   )
 );
 
+DROP POLICY IF EXISTS "Users can delete opp_services" ON public.opportunity_services;
 CREATE POLICY "Users can delete opp_services" 
 ON public.opportunity_services FOR DELETE 
 USING ( 
